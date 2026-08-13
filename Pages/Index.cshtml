@@ -1,0 +1,140 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Qaece Almahayni's Webpage";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    
+    <!-- Custom CSS Styling -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* Animated H1 styled via CSS and controlled by JS */
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #b0bec5;
+            margin-bottom: 30px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+            .video-wrapper iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #8a9ba8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Cool Animated H1 -->
+        <h1 id="animatedHeading">Welcome, Qaece Almahayni!</h1>
+        <p class="subtitle">Exploring ASP.NET Core, Code, & Music</p>
+
+        <!-- Embedded YouTube Music Video (Interstellar Theme) -->
+        <div class="video-wrapper">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/S9bCLPwzSC0?si=Gs8U9PQX1EPtJUjg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        
+        </div>
+
+        <div class="footer-note">
+            <p>Created with ASP.NET Core Web App</p>
+        </div>
+    </div>
+
+    <!-- JavaScript for Cool Looped Animation on H1 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const heading = document.getElementById("animatedHeading");
+            let step = 0;
+
+            function runLoopAnimation() {
+                // Increment step to create smooth trigonometric motion waves
+                step += 0.05;
+
+                // Create a pulsing glow effect using text-shadow
+                const glowIntensity = (Math.sin(step) + 1) * 15; // varies between 0 and 30px
+                const scaleValue = 1 + (Math.sin(step) * 0.03);    // subtle scaling between 0.97 and 1.03
+
+                // Dynamic color shifting effect (cyan to purple gradient transition)
+                const redVal = Math.floor(100 + 50 * Math.sin(step));
+                const greenVal = Math.floor(200 + 55 * Math.cos(step));
+                const blueVal = 255;
+
+                // Apply styles dynamically via JavaScript loop
+                heading.style.transform = `scale(${scaleValue})`;
+                heading.style.color = `rgb(${redVal}, ${greenVal}, ${blueVal})`;
+                heading.style.textShadow = `0 0 ${glowIntensity}px rgba(0, 229, 255, 0.8)`;
+
+                // Loop the function using requestAnimationFrame for high performance
+                requestAnimationFrame(runLoopAnimation);
+            }
+
+            // Kick off the animation loop
+            runLoopAnimation();
+        });
+    </script>
+
+</body>
+</html>
